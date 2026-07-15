@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mashang.practice.mapper.CartMapper">
+
+
+    <!--修改购物车商品数量-->
+    <update id="updateNum">
+        UPDATE shopping_cart
+        SET num=#{num}
+        WHERE shopping_cart_id=#{shoppingCartId}
+    </update>
+
+    <!--删除购物车商品。-->
+    <delete id="delete">
+        DELETE FROM shopping_cart
+        WHERE shopping_cart_id=#{shoppingCartId}
+    </delete>
+
+    <!--查询当前用户所有购物车商品。-->
+    <select id="list" resultType="cartDetailVo">
+        SELECT t1.shopping_cart_id,
+               t1.product_id,
+               t1.num,
+               t2.product_name,
+               t2.product_picture,
+               t2.product_selling_price
+        FROM shopping_cart AS t1
+        LEFT JOIN product AS t2
+        ON t1.product_id=t2.product_id
+        WHERE t1.user_id=#{userId}
+    </select>
+
+    <!--把商品添加到当前用户购物车-->
+    <select id="select" resultType="cart">
+        SELECT *
+        FROM shopping_cart
+        WHERE user_id=#{userId} AND product_id=#{productId}
+    </select>
+    <insert id="create">
+        INSERT INTO shopping_cart(user_id,product_id,num)
+        VALUES (#{userId},#{productId},1)
+    </insert>
+    <update id="addNum">
+        UPDATE shopping_cart
+        SET num=num+1
+        WHERE user_id=#{userId} AND product_id=#{productId}
+    </update>
+
+    <select id="getProductList" resultType="ordersDtl">
+        SELECT
+        t1.product_id,
+        t2.product_name,
+        t2.product_title,
+        t2.product_intro,
+        t2.product_picture,
+        t2.product_price,
+        t2.product_selling_price,
+        t1.num
+        FROM
+        shopping_cart AS t1
+        LEFT JOIN
+        product AS t2
+        ON
+        t1.product_id = t2.product_id
+        WHERE
+        t1.shopping_cart_id IN
+        <foreach collection="shoppingCartIds" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+    <delete id="deleteAll">
+        DELETE FROM shopping_cart WHERE shopping_cart_id IN
+        <foreach collection="shoppingCartIds" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

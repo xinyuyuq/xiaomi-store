@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mashang.practice.mapper.CollectMapper">
+
+    <!--添加/取消收藏-->
+    <select id="getOne" resultType="collect">
+        SELECT * FROM collect
+        WHERE user_id=#{userId} AND product_id=#{productId}
+    </select>
+    <insert id="create">
+        INSERT INTO collect(user_id,product_id)
+        VALUES (#{userId},#{productId})
+    </insert>
+    <delete id="delete">
+        DELETE FROM collect
+        WHERE collect_id=#{collectId}
+    </delete>
+
+    <!--查询当前用户所有收藏商品信息。-->
+    <select id="list" resultType="collectDetailVo">
+        SELECT
+            t1.collect_id,
+            t1.product_id,
+            t2.product_name,
+            t2.product_title,
+            t2.product_picture,
+            t2.product_selling_price,
+            t2.product_price
+        FROM collect AS t1
+        LEFT JOIN product AS t2
+        ON t1.product_id=t2.product_id
+        WHERE t1.user_id=#{userId}
+    </select>
+
+    <select id="exist" resultType="java.lang.Boolean">
+        SELECT
+            EXISTS(SELECT 1 FROM ms_user WHERE user_id = #{userId})
+                AND
+            EXISTS(SELECT 1 FROM product WHERE product_id = #{productId})
+    </select>
+
+</mapper>

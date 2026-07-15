@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mashang.practice.mapper.ProductMapper">
+
+    <!--分页查询商品信息-->
+    <select id="list" resultType="productDetailVo">
+        SELECT * FROM product AS t1
+        LEFT JOIN category AS t2
+        ON t1.category_id=t2.category_id
+        <where>
+            <if test="categoryId != null">
+                AND t1.category_id = #{categoryId}
+            </if>
+        </where>
+    </select>
+
+    <!--根据商品ID查询商品详情信息，包含多张商品图片-->
+    <resultMap id="productDetailMap" type="productDetailVo">
+        <id property="productId" column="product_id" />
+        <result property="productName" column="product_name" />
+        <result property="categoryId" column="category_id" />
+        <result property="categoryName" column="category_name" />
+        <result property="productTitle" column="product_title" />
+        <result property="productIntro" column="product_intro" />
+        <result property="productPicture" column="product_picture" />
+        <result property="productPrice" column="product_price" />
+        <result property="productSellingPrice" column="product_selling_price" />
+        <result property="isCollect" column="is_collect" />
+        <collection property="pictures" ofType="productPictureDetailVo">
+            <id property="pictureId" column="picture_id" />
+            <result property="productId" column="product_id" />
+            <result property="productPicture" column="product_picture_banner" />
+            <result property="intro" column="intro" />
+        </collection>
+    </resultMap>
+    <select id="detail" resultMap="productDetailMap">
+        SELECT
+            t1.product_id,
+            t1.product_name,
+            t1.category_id,
+            t4.category_name,
+            t1.product_title,
+            t1.product_intro,
+            t1.product_picture,
+            t1.product_price,
+            t1.product_selling_price,
+            t2.picture_id,
+            t2.product_id,
+            t2.product_picture AS product_picture_banner,
+            t2.intro,
+            CASE
+                WHEN t3.collect_id IS NULL THEN '0'
+                ELSE '1'
+                END AS is_collect
+        FROM
+            product AS t1
+                LEFT JOIN
+            product_picture AS t2
+            ON
+                t1.product_id = t2.product_id
+                LEFT JOIN
+            collect AS t3
+            ON
+                t1.product_id = t3.product_id AND
+                t3.user_id = #{userId}
+                LEFT JOIN
+            category AS t4
+            ON
+                t1.category_id = t4.category_id
+        WHERE
+            t1.product_id = #{productId}
+    </select>
+
+    <select id="category" resultType="categoryDetailVo">
+        SELECT category_id,category_name
+        FROM category
+    </select>
+
+    <!--生成订单时修改product_num以及查询生成订单后product_num-->
+    <update id="updateNums">
+        UPDATE shopping_cart t1
+        LEFT JOIN product t2 ON t1.product_id = t2.product_id
+        SET t2.product_num = t2.product_num - t1.num,
+        t2.product_sales = t2.product_sales + t1.num
+        WHERE t1.shopping_cart_id IN
+        <foreach collection="shoppingCartIds" item="id" open="(" close=")" separator="," >
+            #{id}
+        </foreach>
+    </update>
+    <select id="selectNums" resultType="java.lang.Integer">
+        SELECT t2.product_num
+        FROM shopping_cart t1
+        LEFT JOIN product t2 ON t1.product_id = t2.product_id
+        WHERE t1.shopping_cart_id IN
+        <foreach collection="shoppingCartIds" item="id" open="(" close=")" separator="," >
+            #{id}
+        </foreach>
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/java82-xiaomi?userSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  #让所有 null 字段都不输出
+  jackson:
+    default-property-inclusion: non_null
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.mashang.practice.domain
+  configuration:
+    log-impl: org.apache.ibatis.logging.log4j.Log4jImpl
+    map-underscore-to-camel-case: true
+pagehelper:
+  helper-dialect: mysql
+
