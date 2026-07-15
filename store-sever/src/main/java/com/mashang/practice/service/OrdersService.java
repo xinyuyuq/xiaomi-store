@@ -55,7 +55,6 @@ public class OrdersService {
         ArrayList<OrdersDtl> ordersDtls=cartMapper.getProductList(shoppingCartIds);
         if (ordersDtls == null || ordersDtls.isEmpty()) {
             // 空的购物车，直接不插入
-            log.warn("购物车为空，不能下单，userId={}", userId);
             throw new RuntimeException("购物车为空，不能下单");
         }
         for (OrdersDtl ordersDtl : ordersDtls) {
@@ -72,7 +71,6 @@ public class OrdersService {
         for (Integer productNum : productNums) {
             if (productNum<0) {
                 //product_num不能小于0，直接不插入
-                log.warn("商品库存不足，下单失败，productNum={}", productNum);
                 throw new RuntimeException("商品库存不足，下单失败");
             }
         }

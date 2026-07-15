@@ -23,7 +23,6 @@ public class CollectService {
         //添加/取消收藏
         //1.判断userId，productId是否存在
         if (!mapper.exist(productId,userId)){
-            log.warn("userId或productId不存在，productId={}, userId={}", productId, userId);
             throw new RuntimeException("userId或productId不存在");
         }
         //2.查询数据库该用户是否收藏
