@@ -11,7 +11,7 @@
 | MySQL | 8.x | 关系型数据库 |
 | PageHelper | 1.4.3 | 分页插件 |
 | Lombok | - | 简化代码 |
-| Log4j | 1.3.8 | 日志框架 |
+| Logback | - | Spring Boot 默认日志框架 |
 | Java | 8 | 开发语言 |
 
 ## 项目结构
@@ -34,8 +34,7 @@ store-sever/
 │   └── PracticeApplication.java   # 启动类
 ├── src/main/resources/
 │   ├── mapper/                # MyBatis XML 映射文件
-│   ├── application.yml        # 应用配置
-│   └── log4j.properties       # 日志配置
+│   └── application.yml        # 应用配置
 └── pom.xml                    # Maven 依赖管理
 ```
 
