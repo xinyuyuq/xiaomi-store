@@ -63,7 +63,7 @@ cd xiaomi-store
 ### 2. 创建数据库
 
 ```sql
-CREATE DATABASE java82-xiaomi CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE store CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 ```
 
 ### 3. 修改配置
@@ -73,7 +73,7 @@ CREATE DATABASE java82-xiaomi CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 ```yaml
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/java82-xiaomi?userSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/store?userSSL=false&serverTimezone=Asia/Shanghai
     username: root
     password: your_password
 ```
