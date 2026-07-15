@@ -3,11 +3,13 @@ package com.mashang.practice.service;
 import com.mashang.practice.domain.entity.Cart;
 import com.mashang.practice.domain.vo.CartDetailVo;
 import com.mashang.practice.mapper.CartMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class CartService {
 
@@ -19,7 +21,7 @@ public class CartService {
     public boolean updateNum(Integer num, Integer shoppingCartId) {
         int i=  mapper.updateNum(num,shoppingCartId);
         if (i==0){
-            System.out.println("该shoppingCartId不存在");
+            log.warn("购物车不存在，shoppingCartId={}", shoppingCartId);
         }
         return i>0;
     }
@@ -27,7 +29,7 @@ public class CartService {
     public boolean delete(Integer shoppingCartId) {
         int i= mapper.delete(shoppingCartId);
         if (i==0){
-            System.out.println("该shoppingCartId不存在");
+            log.warn("购物车不存在，shoppingCartId={}", shoppingCartId);
         }
         return i>0;
     }
@@ -41,11 +43,11 @@ public class CartService {
         if (cart==null){
             //2.没有则添加
             i=mapper.create(productId, userId);
-            System.out.println("购物车没有该商品，成功添加到购物车");
+            log.info("商品加入购物车成功，productId={}，userId={}", productId, userId);
         }else {
             //3.有则数量加一
             i=mapper.addNum(productId,userId);
-            System.out.println("购物车已有该商品，数量加一");
+            log.info("购物车已有该商品，数量加一");
         }
         return i>0;
     }
